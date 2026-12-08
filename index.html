@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pory roku - quiz dla klas 1-3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="tlo" aria-hidden="true"></div>
+
+  <div id="aplikacja">
+    <header class="pasek">
+      <button type="button" id="wstecz" class="przycisk-pasek" aria-label="Wstecz, poprzednie pytanie">
+        <span aria-hidden="true">&larr;</span><span class="etykieta">Wstecz</span>
+      </button>
+
+      <div class="postep" id="postep">
+        <span id="numer" class="numer">Pytanie 1 z 15</span>
+        <div class="tor" id="tor" role="progressbar" aria-label="Postęp quizu" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+          <div class="wypelnienie" id="wypelnienie"></div>
+        </div>
+      </div>
+
+      <div class="narzedzia">
+        <button type="button" id="dzwiek" class="przycisk-pasek" aria-pressed="false" aria-label="Wyłącz dźwięk">
+          <span id="dzwiek-ikona" aria-hidden="true">&#128266;</span><span class="etykieta" id="dzwiek-tekst">Dźwięk</span>
+        </button>
+        <button type="button" id="muzyka" class="przycisk-pasek" aria-pressed="false" aria-label="Wyłącz muzykę">
+          <span id="muzyka-ikona" aria-hidden="true">&#127925;</span><span class="etykieta" id="muzyka-tekst">Muzyka</span>
+        </button>
+        <button type="button" id="pelny-ekran" class="przycisk-pasek" aria-label="Pełny ekran" hidden>
+          <span aria-hidden="true">&#9974;</span><span class="etykieta">Pełny ekran</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="scena">
+      <section id="ekran-start" class="ekran karta karta-srodek">
+        <p class="ozdoba" aria-hidden="true">&#10052;&#65039; &#127800; &#9728;&#65039; &#127810;</p>
+        <h1 class="tytul">Pory roku</h1>
+        <p class="podtytul">Quiz dla klas 1-3. Odpowiadamy razem!</p>
+        <button type="button" id="start" class="przycisk-glowny przycisk-duzy">Zaczynamy!</button>
+      </section>
+
+      <section id="ekran-pytanie" class="ekran" hidden>
+        <h2 id="tresc" class="pytanie karta" tabindex="-1"></h2>
+        <div id="odpowiedzi" class="odpowiedzi" role="group" aria-labelledby="tresc"></div>
+        <div class="dol">
+          <div id="info" class="info" aria-live="polite" aria-atomic="true"></div>
+          <button type="button" id="dalej" class="przycisk-glowny">Dalej <span aria-hidden="true">&rarr;</span></button>
+        </div>
+      </section>
+
+      <section id="ekran-koniec" class="ekran karta karta-srodek" hidden>
+        <div class="konfetti" id="konfetti" aria-hidden="true"></div>
+        <h2 id="koniec-tytul" class="tytul tytul-koniec" tabindex="-1">Koniec quizu!</h2>
+        <p class="wynik" id="wynik"></p>
+        <p class="gwiazdki" id="gwiazdki" aria-hidden="true"></p>
+        <p class="pochwala" id="pochwala"></p>
+        <button type="button" id="od-nowa" class="przycisk-glowny przycisk-duzy">Zagraj ponownie</button>
+      </section>
+    </main>
+  </div>
+
+  <noscript><p class="brak-js">Ten quiz potrzebuje włączonego JavaScriptu.</p></noscript>
+
+  <script src="pytania.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
